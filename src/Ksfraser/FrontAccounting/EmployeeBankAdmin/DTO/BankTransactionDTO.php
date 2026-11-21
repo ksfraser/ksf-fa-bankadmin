@@ -1,6 +1,6 @@
 <?php
 declare(strict_types=1);
-namespace Ksfraser\FrontAccounting\BankAdmin\DTO;
+namespace Ksfraser\FrontAccounting\BankAccounts\DTO;
 final class BankTransactionDTO {
     public $id;
     public $account_id;

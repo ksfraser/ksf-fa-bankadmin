@@ -1,8 +1,8 @@
 <?php
 declare(strict_types=1);
-namespace Ksfraser\FrontAccounting\BankAdmin\Service;
-use Ksfraser\FrontAccounting\BankAdmin\DTO\BankTransactionDTO;
-use Ksfraser\FrontAccounting\BankAdmin\Repository\BankTransactionRepository;
+namespace Ksfraser\FrontAccounting\BankAccounts\Service;
+use Ksfraser\FrontAccounting\BankAccounts\DTO\BankTransactionDTO;
+use Ksfraser\FrontAccounting\BankAccounts\Repository\BankTransactionRepository;
 use ksfraser\RelatedTo\DTO\RelatedRecordDto;
 final class BankTransactionService {
     private $repo;
@@ -25,7 +25,7 @@ final class BankTransactionService {
                 'status' => $t->status,
             ),
             'labels' => $this->labelMap(),
-            'url' => '/modules/ksf_FA_BankAdmin/pages/bank_transaction_form.php?action=edit&transaction_id=' . $t->id,
+            'url' => '/modules/ksf_FA_BankAccounts/pages/bank_transaction_form.php?action=edit&transaction_id=' . $t->id,
             'label' => $t->getDisplayLabel(),
         );
     }
@@ -46,7 +46,7 @@ final class BankTransactionService {
                     'status' => $t->status,
                 ),
                 'labels' => $this->labelMap(),
-                'url' => '/modules/ksf_FA_BankAdmin/pages/bank_transaction_form.php?action=edit&transaction_id=' . $t->id,
+                'url' => '/modules/ksf_FA_BankAccounts/pages/bank_transaction_form.php?action=edit&transaction_id=' . $t->id,
                 'label' => $t->getDisplayLabel(),
             );
         }

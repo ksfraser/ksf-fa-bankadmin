@@ -1,6 +1,6 @@
 <?php
 declare(strict_types=1);
-use Ksfraser\FrontAccounting\BankAdmin\Service\BankTransactionService;
+use Ksfraser\FrontAccounting\BankAccounts\Service\BankTransactionService;
 $path_to_root = '../../..';
 include_once($path_to_root . '/includes/session.inc');
 add_access_extensions();

@@ -1,6 +1,6 @@
 <?php
 declare(strict_types=1);
-use Ksfraser\FrontAccounting\BankAdmin\Service\BankAccountService;
+use Ksfraser\FrontAccounting\BankAccounts\Service\BankAccountService;
 use ksfraser\RelatedTo\DTO\RelatedQueryDto;
 use ksfraser\RelatedTo\DTO\RelatedRecordDto;
 use ksfraser\RelatedTo\UI\DefaultRelatedRecordsRenderer;

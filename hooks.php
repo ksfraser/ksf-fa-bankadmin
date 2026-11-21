@@ -1,26 +1,26 @@
 <?php
 declare(strict_types=1);
 require_once __DIR__ . '/ComposerDependencies.php';
-\Ksfraser\FrontAccounting\BankAdmin\Utils\ComposerDependencies::ensure(__DIR__);
+\Ksfraser\FrontAccounting\BankAccounts\Utils\ComposerDependencies::ensure(__DIR__);
 $autoload_path = dirname(__FILE__) . '/vendor/autoload.php';
 if (file_exists($autoload_path)) { require_once $autoload_path; }
 require_once __DIR__ . '/includes/common.inc';
 require_once __DIR__ . '/includes/events.inc';
 use ksfraser\RelatedTo\DTO\RelatedRecordDto;
-define('SS_ksf_FA_BankAdmin', 176 << 8);
+define('SS_ksf_FA_BankAccounts', 176 << 8);
 if (!defined('SA_BANKADMIN_VIEW')) {
-    define('SA_BANKADMIN_VIEW', SS_ksf_FA_BankAdmin | 1);
-    define('SA_BANKADMIN_MANAGE', SS_ksf_FA_BankAdmin | 2);
-    define('SA_BANKADMIN_RECONCILE', SS_ksf_FA_BankAdmin | 3);
+    define('SA_BANKADMIN_VIEW', SS_ksf_FA_BankAccounts | 1);
+    define('SA_BANKADMIN_MANAGE', SS_ksf_FA_BankAccounts | 2);
+    define('SA_BANKADMIN_RECONCILE', SS_ksf_FA_BankAccounts | 3);
 }
-class hooks_ksf_FA_BankAdmin extends hooks {
+class hooks_ksf_FA_BankAccounts extends hooks {
     const RESPONDERS = array('RELATED_TO_FIELDS', 'BANKACCOUNT_RESOLVE', 'BANKACCOUNT_FIELDS', 'BANKTRANSACTION_RESOLVE', 'BANKTRANSACTION_FIELDS');
-    var $module_name = 'ksf_FA_BankAdmin';
+    var $module_name = 'ksf_FA_BankAccounts';
     var $version = '1.0.0';
     function install_tabs($app) { }
     function install_options($app) { }
     function install_access() {
-        $security_sections[SS_ksf_FA_BankAdmin] = _("Bank Administration");
+        $security_sections[SS_ksf_FA_BankAccounts] = _("Bank Administration");
         $security_areas['SA_BANKADMIN_VIEW'] = array(SA_BANKADMIN_VIEW, _("View bank accounts"));
         $security_areas['SA_BANKADMIN_MANAGE'] = array(SA_BANKADMIN_MANAGE, _("Manage bank accounts"));
         $security_areas['SA_BANKADMIN_RECONCILE'] = array(SA_BANKADMIN_RECONCILE, _("Reconcile bank accounts"));
@@ -28,7 +28,7 @@ class hooks_ksf_FA_BankAdmin extends hooks {
     }
     function activate_extension($company, $check_only = true) {
         if ($check_only) { return true; }
-        \Ksfraser\FrontAccounting\BankAdmin\Utils\ComposerDependencies::ensure(__DIR__);
+        \Ksfraser\FrontAccounting\BankAccounts\Utils\ComposerDependencies::ensure(__DIR__);
         $this->update_databases($company, array(
             '0_ksf_bank_accounts.sql' => array('ksf_bank_accounts'),
             '0_ksf_bank_transactions.sql' => array('ksf_bank_transactions'),
@@ -36,11 +36,11 @@ class hooks_ksf_FA_BankAdmin extends hooks {
         return true;
     }
     private function ensure_composer_dependencies() {
-        \Ksfraser\FrontAccounting\BankAdmin\Utils\ComposerDependencies::ensure(__DIR__);
+        \Ksfraser\FrontAccounting\BankAccounts\Utils\ComposerDependencies::ensure(__DIR__);
     }
     public function getModuleConstants(&$data, $opts = null) {
         $data['constants'] = array(
-            'SS_ksf_FA_BankAdmin' => SS_ksf_FA_BankAdmin,
+            'SS_ksf_FA_BankAccounts' => SS_ksf_FA_BankAccounts,
             'SA_BANKADMIN_VIEW' => SA_BANKADMIN_VIEW,
             'SA_BANKADMIN_MANAGE' => SA_BANKADMIN_MANAGE,
             'SA_BANKADMIN_RECONCILE' => SA_BANKADMIN_RECONCILE,
@@ -94,7 +94,7 @@ class hooks_ksf_FA_BankAdmin extends hooks {
     public function BANKACCOUNT_RESOLVE(&$data, $opts = null) {
         if (!isset($data['account_id']) || !is_numeric($data['account_id'])) { $data['error'] = 'BANKACCOUNT_RESOLVE requires data[account_id]'; return null; }
         if (!isset($data['dto']) || !$data['dto'] instanceof RelatedRecordDto) { $data['error'] = 'BANKACCOUNT_RESOLVE requires data[dto] as RelatedRecordDto'; return null; }
-        $service = new \Ksfraser\FrontAccounting\BankAdmin\Service\BankAccountService();
+        $service = new \Ksfraser\FrontAccounting\BankAccounts\Service\BankAccountService();
         $data['result'] = $service->resolveById((int) $data['account_id'], $data['dto']);
         return null;
     }
@@ -111,7 +111,7 @@ class hooks_ksf_FA_BankAdmin extends hooks {
     public function BANKTRANSACTION_RESOLVE(&$data, $opts = null) {
         if (!isset($data['transaction_id']) || !is_numeric($data['transaction_id'])) { $data['error'] = 'BANKTRANSACTION_RESOLVE requires data[transaction_id]'; return null; }
         if (!isset($data['dto']) || !$data['dto'] instanceof RelatedRecordDto) { $data['error'] = 'BANKTRANSACTION_RESOLVE requires data[dto] as RelatedRecordDto'; return null; }
-        $service = new \Ksfraser\FrontAccounting\BankAdmin\Service\BankTransactionService();
+        $service = new \Ksfraser\FrontAccounting\BankAccounts\Service\BankTransactionService();
         $data['result'] = $service->resolveById((int) $data['transaction_id'], $data['dto']);
         return null;
     }

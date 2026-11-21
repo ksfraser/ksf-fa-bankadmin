@@ -1,6 +1,6 @@
 <?php
 declare(strict_types=1);
-namespace Ksfraser\FrontAccounting\BankAdmin\Repository;
+namespace Ksfraser\FrontAccounting\BankAccounts\Repository;
 final class BankAccountRepository {
     private string $table = 'ksf_bank_accounts';
     public function findAll(): array {
