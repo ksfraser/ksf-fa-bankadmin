@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 namespace Ksfraser\FrontAccounting\BankAdmin\Tests\Unit;
-use Ksfraser\FrontAccounting\BankAdmin\DTO\BankAccountDTO;
+use Ksfraser\FrontAccounting\BankAccounts\DTO\BankAccountDTO;
 use PHPUnit\Framework\TestCase;
 class BankAccountDtoTest extends TestCase {
     public function testGetDisplayLabel(): void {
